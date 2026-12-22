@@ -1,65 +1,104 @@
-<div align="center">
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
+    <img src="about/logo.svg" height="84" alt="Athar">
+  </picture>
+</p>
+<!-- /logo -->
 
-# Athar · أثر
+# Athar
 
-**Network Forensics Field Manual & Analysis Workbench**
+Athar is a workbench for network forensics. It writes the command for tcpdump, tshark, Zeek, nfdump or Arkime, builds capture filters, measures which connections repeat like a machine, and scores domain names that look random. The name is the Arabic word for a trace (أثر).
 
-*The packets left a trace. Do the math on it.*
+It is one page that runs in the browser. There is no server behind it and it works on a machine with no internet, which is where evidence is often read.
 
-[![Live](https://img.shields.io/badge/LIVE-siteq8.github.io%2FAthar-3FE0D0?style=for-the-badge)](https://siteq8.github.io/Athar/)
-![Offline](https://img.shields.io/badge/works-AIR--GAPPED-3FE0D0?style=for-the-badge)
-![License](https://img.shields.io/badge/license-MIT-5B8DEF?style=for-the-badge)
+<a href="https://siteq8.github.io/Athar/"><img src="about/shot-en.webp" width="820" alt="The opening screen: one hour of connections to three hosts with the beacon score of each, above the list of tasks and the command for the first one"></a>
 
-A single-file, zero-dependency workbench for network forensics, threat hunting, and incident response. Drop it on an isolated analysis workstation with no internet and every local tool still runs.
+## Run it
 
-</div>
+Open [siteq8.github.io/Athar](https://siteq8.github.io/Athar/), or take a copy to the analysis machine and open the file:
 
----
-
-## Why
-
-Network forensics rarely fails because the analyst doesn't know *what* to look for. It fails because they're fighting BPF syntax, eyeballing beacon intervals, and squinting at a domain name wondering whether it's algorithmically generated. Athar does the arithmetic so you can spend your attention on the investigation.
-
-Everything in tabs 02-05 is **pure client-side JavaScript**, no backend, no telemetry, no network calls. That's deliberate: analysis workstations are frequently air-gapped, and case evidence should never leave yours.
-
-## Six tools
-
-| # | Tool | What it does |
-|---|------|--------------|
-| **01** | **Command Forge** | Describe evidence in plain language → get the exact `tshark` / `zeek-cut` / `tcpdump` / `nfdump` / `editcap` / `Arkime` command. 12 curated templates covering DNS extraction, file carving, NetFlow, HTTP/TLS profiling, SMB lateral-movement hunting, evidence-grade capture, and huge-pcap splitting. |
-| **02** | **BPF Builder** | Compose capture filters from dropdowns, direction, host/CIDR, protocol, ports, TCP flag presets, payload offsets, with a **plain-English translation** and drop-in usage for tcpdump/tshark/Wireshark. Stops you from silently dropping the evidence you needed. |
-| **03** | **Beacon Hunter** | Paste Zeek `conn.log` (TSV or JSON) or any CSV. Groups by connection pair and scores periodicity from **median-absolute-deviation of inter-arrival times**, payload-size coefficient of variation, and observation count. Textbook C2 scores ~0.95; human browsing collapses. CSV export. |
-| **04** | **DGA Scorer** | Rank domains on **Shannon entropy, English bigram plausibility, consonant-run length, digit ratio, label length, and TLD risk**. Cleanly separates dictionary-word domains from algorithmically generated ones (and long hex labels). CSV export. |
-| **05** | **Field Reference** | Fast lookup: Zeek log cheat sheet, BPF primitives, tshark display filters, nfdump syntax, JA3/TLS notes, exfil & tunneling tells. Live filter box across every table. |
-| **06** | **AI Analyst** | *Optional.* Bring your own Anthropic API key. Paste any artifact (Zeek line, TLS hello, NetFlow record, header block) and get triage / field-by-field explanation / pivot queries / a written case-brief finding. |
-
-## Use it
-
-**Hosted:** https://siteq8.github.io/Athar/
-
-**Offline / air-gapped:**
 ```bash
 git clone https://github.com/SiteQ8/Athar.git
-# then just open Athar/index.html — no server, no build, no internet needed
+# then open Athar/index.html in a browser, there is nothing to build
 ```
 
-## The statistics, briefly
+## The tools
 
-- **Beacon score** = `0.55·jitter + 0.22·size-consistency + 0.23·confidence`, where *jitter* comes from `MAD(Δt)/median(Δt)` (to outliers, unlike stdev), *size-consistency* from the coefficient of variation of bytes, and *confidence* scales with `log(n)`. Pairs with fewer than 6 connections are flagged, you can't establish periodicity from four points.
-- **DGA score** is a weighted blend dominated by **bigram implausibility** (each adjacent letter pair scored against English frequencies), because that's what best distinguishes `cloudflare` from `xkqzvhtmbrwlp`.
+| Tool | What it does |
+|---|---|
+| Command forge | Finds the command for a task you describe in a few words. It holds 12 tasks, from DNS queries and files inside a capture to NetFlow, TLS, SMB and capture that can serve as evidence. |
+| BPF builder | Puts a capture filter together from its parts, says in plain English what it keeps, and shows it in tcpdump and tshark. |
+| Beacon hunter | Reads a Zeek `conn.log`, as text or JSON, or any CSV with a time, a source and a destination, and scores how regular each pair of hosts is. Saves CSV. |
+| DGA scorer | Scores a list of domain names by how random they look. Saves CSV. |
+| Field reference | Six searchable tables: Zeek logs, capture filters, tshark display filters, nfdump, JA3, and signs of data leaving. |
+| Second opinion | Optional. Sends one artifact to a language model you choose and shows the answer. |
 
-Both are **triage aids, not verdicts**, always corroborate beacons against jitter/protocol and domains against registration age, NXDOMAIN rate, and resolved infrastructure.
+The first five send nothing anywhere. The last one sends what you paste to the address you type, and only when you press the button. Any service that accepts the common chat completions request will do, including one on your own machine, and the address, the model and the key are kept only until you close the page. On a real case, sending evidence out may break the chain of custody, so use a model inside your network, or lab data.
 
-## Evidence-handling note
+## How the scores work
 
-Tabs 02-05 never touch the network. Only the **AI Analyst** (tab 06) sends data out, directly from your browser to `api.anthropic.com` with your key. On live engagements that may conflict with chain-of-custody rules, so keep it to lab data and sanitized artifacts.
+**Beacons.** The score is `0.55 × regularity + 0.22 × size + 0.23 × count`.
 
----
+- *Regularity* comes from how far the gaps between connections stray from their median, as the median absolute deviation divided by the median. A few odd gaps do not spoil it, as they would with a standard deviation.
+- *Size* comes from how much the bytes of each connection vary.
+- *Count* grows with the logarithm of the number of connections and is full at 40. A pair with fewer than 6 is marked, because a few points cannot show a rhythm.
 
-<div align="center">
+In the sample on the page, a program that connects every minute scores 0.97, one with a loose clock 0.78, and a person browsing 0.23.
 
-Built by **[Ali AlEnezi](https://3li.info)** · [@SiteQ8](https://github.com/SiteQ8) · Kuwait 🇰🇼
+**Domain names.** The largest part, about a third, is how many neighboring letters are common in English. Entropy, consonants in a row, length, digits and an ending that is often abused make up the rest.
 
-**An independent open-source tool.** Not affiliated with or endorsed by any training provider, vendor, or certification body.
+## Limits
+
+- A score says what deserves a look. Updates and health checks are as regular as malware, so check the destination, and check a name against the age of its registration.
+- Names of content networks and cloud resources look random too, and a phishing name made of real words does not.
+- The letter pairs are English, so names in other languages score a little higher than they should.
+- Everything is read into the memory of the browser. For a large log, cut out the hosts you care about first, or use RITA.
+- Capture and analyze only traffic you are authorized to handle.
+
+<!-- about -->
+## The author and the book
+
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+
+Athar is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When an option of tshark or Zeek changes, or a command fails when tried, it is corrected in the tool first and then wherever the book asks the reader to work on a capture. It adds:
+
+- The difference between a filter that drops a packet while capturing and one that only hides it on the screen (chapter 8, Network and Cloud Security, Residency and Sovereignty)
+- How the regularity of a connection is worked out, from the gaps between visits and the likeness of their sizes, with a sample to work through (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+- A capture that can stand as evidence: whole packets, and a hash taken before anyone touches the file (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+
+The [About page](https://siteq8.github.io/Athar/about/) shows where each of these lands in the book.
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+أثر عدة عمل لمن يحقق في حركة الشبكة، تكتب له أمر tshark أو Zeek أو nfdump، وتبني مرشح الالتقاط، وتقيس أي الاتصالات يتكرر تكرار الآلة، وكل ذلك في المتصفح بلا إنترنت.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+حين يتغير خيار في tshark أو Zeek أو يخطئ أمر عند تجربته يصحح في الأداة أولا، ثم يصحح في كل موضع يطلب فيه الكتاب من القارئ أن يحلل ملف حزم.
+
+- الفرق بين مرشح يحذف الحزمة عند الالتقاط ومرشح يخفيها عند العرض (الفصل 7، أمن الشبكات)
+- كيف تحسب انتظام الاتصال: قياس الفواصل بين الاتصالات وتشابه أحجامها، مع عينة يعيد القارئ حسابها (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+- التقاط الحركة دليلا يصلح للتحقيق: حزم كاملة وبصمة تحسب قبل أن يلمس الملف أحد (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
+
+في [صفحة عن الأداة](https://siteq8.github.io/Athar/about/ar/) موضع كل إضافة من فصول الكتاب.
+
+<br clear="both">
 
 </div>
+<!-- /about -->
+
+## License
+
+MIT, see [LICENSE](LICENSE). Athar is independent work and is not tied to any training provider, vendor or certification body.
