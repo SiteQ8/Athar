@@ -64,10 +64,10 @@ In the sample on the page, a program that connects every minute scores 0.97, one
 
 Athar is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When an option of tshark or Zeek changes, or a command fails when tried, it is corrected in the tool first and then wherever the book asks the reader to work on a capture. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The options of tshark and Zeek change between releases, so a command the book asks its reader to run is taken from Athar, after it has been tried. It adds:
 
 - The difference between a filter that drops a packet while capturing and one that only hides it on the screen (chapter 8, Network and Cloud Security, Residency and Sovereignty)
-- How the regularity of a connection is worked out, from the gaps between visits and the likeness of their sizes, with a sample to work through (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+- How the regularity of a connection is worked out, from the gaps between visits and how alike their sizes are, with a sample to work through (chapter 19, Security Operations, Threat Intelligence and Incident Response)
 - A capture that can stand as evidence: whole packets, and a hash taken before anyone touches the file (chapter 19, Security Operations, Threat Intelligence and Incident Response)
 
 The [About page](https://siteq8.github.io/Athar/about/) shows where each of these lands in the book.
@@ -80,16 +80,16 @@ The [About page](https://siteq8.github.io/Athar/about/) shows where each of thes
 
 <a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-أثر عدة عمل لمن يحقق في حركة الشبكة، تكتب له أمر tshark أو Zeek أو nfdump، وتبني مرشح الالتقاط، وتقيس أي الاتصالات يتكرر تكرار الآلة، وكل ذلك في المتصفح بلا إنترنت.
+أثر عدة عمل لمن يحقق في حركة الشبكة، تكتب له أمر tshark أو Zeek أو nfdump وتبني مرشح الالتقاط وتبين أي الاتصالات ينتظم كأن آلة تجريه، وكل ذلك في المتصفح بلا إنترنت.
 
 أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين يتغير خيار في tshark أو Zeek أو يخطئ أمر عند تجربته يصحح في الأداة أولا، ثم يصحح في كل موضع يطلب فيه الكتاب من القارئ أن يحلل ملف حزم.
+تتغير خيارات tshark وZeek بين إصدار وآخر، فالأمر الذي يطلب الكتاب من قارئه أن يشغله يؤخذ من أثر بعد تجربته.
 
 - الفرق بين مرشح يحذف الحزمة عند الالتقاط ومرشح يخفيها عند العرض (الفصل 7، أمن الشبكات)
-- كيف تحسب انتظام الاتصال: قياس الفواصل بين الاتصالات وتشابه أحجامها، مع عينة يعيد القارئ حسابها (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+- كيف يحسب انتظام الاتصال من الفواصل الزمنية وتشابه الأحجام، مع عينة يعيد القارئ حسابها (الفصل 14، مراقبة الأمن والعمليات الأمنية)
 - التقاط الحركة دليلا يصلح للتحقيق: حزم كاملة وبصمة تحسب قبل أن يلمس الملف أحد (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
 
 في [صفحة عن الأداة](https://siteq8.github.io/Athar/about/ar/) موضع كل إضافة من فصول الكتاب.
