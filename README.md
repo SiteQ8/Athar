@@ -47,12 +47,12 @@ The first five send nothing anywhere. The last one sends what you paste to the a
 
 In the sample on the page, a program that connects every minute scores 0.97, one with a loose clock 0.78, and a person browsing 0.23.
 
-**Domain names.** The largest part, about a third, is how many neighboring letters are common in English. Entropy, consonants in a row, length, digits and an ending that is often abused make up the rest.
+**Domain names.** The part before the ending is scored, so `example.com.kw` is read as `example`. The largest share, about a third, is how many neighboring letters are common in English. Entropy, consonants in a row, length, digits and an ending that is often abused make up the rest.
 
 ## Limits
 
 - A score says what deserves a look. Updates and health checks are as regular as malware, so check the destination, and check a name against the age of its registration.
-- Names of content networks and cloud resources look random too, and a phishing name made of real words does not.
+- Names of content networks and cloud resources look random too, and so does an Arabic name, which DNS writes in Latin letters after `xn--`. A phishing name made of real words does not.
 - The letter pairs are English, so names in other languages score a little higher than they should.
 - Everything is read into the memory of the browser. For a large log, cut out the hosts you care about first, or use RITA.
 - Capture and analyze only traffic you are authorized to handle.
@@ -80,13 +80,13 @@ The [About page](https://siteq8.github.io/Athar/about/) shows where each of thes
 
 <a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-أثر عدة عمل لمن يحقق في حركة الشبكة، تكتب له أمر tshark أو Zeek أو nfdump وتبني مرشح الالتقاط وتبين أي الاتصالات ينتظم كأن آلة تجريه، وكل ذلك في المتصفح بلا إنترنت.
+أثر أداة لمن يحقق في حركة الشبكة، تكتب له أمر tshark أو Zeek أو nfdump، وتبني مرشح الالتقاط، وتبين أي الاتصالات يتكرر بانتظام كأن آلة تجريه، وكل ذلك في المتصفح بلا إنترنت.
 
 الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-تتغير خيارات tshark وZeek بين إصدار وآخر، فالأمر الذي يطلب الكتاب من قارئه أن يشغله يؤخذ من أثر بعد تجربته.
+تتغير خيارات tshark وZeek بين إصدار وآخر، فالأمر الذي يطلب الكتاب من قارئه أن يشغله يؤخذ من الأداة بعد تجربته.
 
 - الفرق بين مرشح يحذف الحزمة عند الالتقاط ومرشح يخفيها عند العرض (الفصل 7، أمن الشبكات)
 - كيف يحسب انتظام الاتصال من الفواصل الزمنية وتشابه الأحجام، مع عينة يعيد القارئ حسابها (الفصل 14، مراقبة الأمن والعمليات الأمنية)
