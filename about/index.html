@@ -1,82 +1,156 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>About Athar</title>
-<meta name="description" content="Athar is a workbench for network forensics. It writes the command for tshark, Zeek or nfdump, builds the capture filter and shows which connections repeat as regularly as a machine would, all in the browser and without the internet.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Athar | Which connections a program is making</title>
+<meta name="description" content="Writes your tshark or Zeek command, and finds the connection that repeats at even intervals.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://siteq8.github.io/Athar/about/">
-<link rel="alternate" hreflang="en" href="https://siteq8.github.io/Athar/about/">
 <link rel="alternate" hreflang="ar" href="https://siteq8.github.io/Athar/about/ar/">
+<link rel="alternate" hreflang="en" href="https://siteq8.github.io/Athar/about/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About Athar">
-<meta property="og:description" content="Athar is a workbench for network forensics. It writes the command for tshark, Zeek or nfdump, builds the capture filter and shows which connections repeat as regularly as a machine would, all in the browser and without the internet.">
+<meta property="og:title" content="Athar | Which connections a program is making">
+<meta property="og:description" content="Writes your tshark or Zeek command, and finds the connection that repeats at even intervals.">
 <meta property="og:url" content="https://siteq8.github.io/Athar/about/">
-<meta property="og:image" content="https://siteq8.github.io/Athar/about/share.jpg">
+<meta property="og:image" content="https://siteq8.github.io/Athar/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eae9e5">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
-<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="page.css">
+<script src="film.js" defer></script>
+<script src="athar-ask.js" defer></script>
+<!-- /head -->
 </head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="../"><img src="mark.svg" width="44" height="44" alt=""><span>Athar</span></a>
-    <div class="ends">
-      <a class="lang" href="ar/" lang="ar" hreflang="ar">العربية</a>
-      <a class="open" href="../">Open the tool</a>
-    </div>
-  </div>
-</header>
-<main id="main">
-  <section class="head">
-    <div class="wrap">
-      <div class="say">
-        <h1>About <span class="name">Athar</span></h1>
-        <p class="lead">Athar is a workbench for network forensics. It writes the command for tshark, Zeek or nfdump, builds the capture filter and shows which connections repeat as regularly as a machine would, all in the browser and without the internet.</p>
-        <p class="lead">Its information is used to update Ali AlEnezi’s textbook, Cybersecurity in the Gulf.</p>
-        <p class="actions"><a class="btn" href="https://cyberingulf.3li.info/">The book’s website</a> <a class="textlink" href="https://gulfcyber.3li.info/">His Arabic reference book</a></p>
-      </div>
-      <div class="stage">
-        <a class="screen" href="../" tabindex="-1" aria-hidden="true"><img src="shot-en.webp" width="1200" height="750" alt=""></a>
-        <a class="books" href="https://cyberingulf.3li.info/"><img src="books-en.webp" width="800" height="674" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
-      </div>
-    </div>
-  </section>
-  <section class="who" aria-labelledby="author">
-    <div class="wrap">
-      <div class="who-head">
-        <img class="who-face" src="author.webp" width="440" height="440" alt="Ali AlEnezi" loading="lazy">
-        <h2 id="author">Ali AlEnezi</h2>
-        <p>Senior security architect in Kuwait</p>
-        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
-      </div>
-      <dl class="who-facts"><div><dt>Security architecture</dt><dd>Leads security architecture at one of the largest financial institutions in Kuwait.</dd></div><div><dt>Committees</dt><dd>Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.</dd></div><div><dt>Board</dt><dd>A former board member of one of the largest information technology companies in Kuwait.</dd></div><div><dt>Education</dt><dd>Two master’s degrees from Kuwait University, in information technology and in library and information science.</dd></div><div><dt>Research</dt><dd><a href="https://www.researchgate.net/publication/384449388">Published papers on applying security controls in Kuwait.</a></dd></div><div><dt>Tools</dt><dd><a href="https://github.com/SiteQ8">Cybersecurity tools for the Arabian Gulf, with their code on GitHub.</a></dd></div></dl>
-    </div>
-  </section>
-  <section class="adds" aria-labelledby="adds">
-    <div class="wrap">
-      <div class="adds-head"><h2 id="adds">What the tool adds to the book</h2><p>The options of tshark and Zeek change between releases, so a command the book asks its reader to run is taken from Athar, after it has been tried.</p></div>
-      <div class="flow">
-      <p class="flow-h"><a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a></p>
-      <ul class="flow-adds"><li>The difference between a filter that drops a packet while capturing and one that only hides it on the screen</li><li>How the regularity of a connection is worked out, from the gaps between visits and how alike their sizes are, with a sample to work through</li><li>A capture that can stand as evidence: whole packets, and a hash taken before anyone touches the file</li></ul>
-      <svg class="flow-lines" viewBox="0 0 100 23" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 3.83C48 3.83 52 7.5 100 7.5"/><path d="M0 11.50C48 11.50 52 18.5 100 18.5"/><path d="M0 19.17C48 19.17 52 18.5 100 18.5"/></svg>
-      <ol class="flow-toc n23"><li><span class="n">1</span> <span class="t">The Gulf as a Cyber Theatre</span></li><li><span class="n">2</span> <span class="t">Threat Actors and Landmark Incidents</span></li><li><span class="n">3</span> <span class="t">National Cybersecurity Governance</span></li><li><span class="n">4</span> <span class="t">Laws, Regulations, and Standards</span></li><li><span class="n">5</span> <span class="t">Principles of Security Engineering and Risk</span></li><li><span class="n">6</span> <span class="t">Identity, Access and National Digital Identity</span></li><li><span class="n">7</span> <span class="t">Cryptography and Trust Infrastructure</span></li><li class="on"><span class="n">8</span> <span class="t">Network and Cloud Security, Residency and Sovereignty</span><ul class="own"><li>The difference between a filter that drops a packet while capturing and one that only hides it on the screen</li></ul></li><li><span class="n">9</span> <span class="t">Application Security and Open Banking</span></li><li><span class="n">10</span> <span class="t">Data Protection and Privacy Engineering</span></li><li><span class="n">11</span> <span class="t">Security Architecture in Practice</span></li><li><span class="n">12</span> <span class="t">Zero Trust Architecture</span></li><li><span class="n">13</span> <span class="t">Post Quantum Migration</span></li><li><span class="n">14</span> <span class="t">Critical Infrastructure and Operational Technology</span></li><li><span class="n">15</span> <span class="t">Telecommunications and Digital Infrastructure</span></li><li><span class="n">16</span> <span class="t">Healthcare Security</span></li><li><span class="n">17</span> <span class="t">Financial Services Security</span></li><li><span class="n">18</span> <span class="t">Government, Smart Cities and Digital Services</span></li><li class="on"><span class="n">19</span> <span class="t">Security Operations, Threat Intelligence and Incident Response</span><ul class="own"><li>How the regularity of a connection is worked out, from the gaps between visits and how alike their sizes are, with a sample to work through</li><li>A capture that can stand as evidence: whole packets, and a hash taken before anyone touches the file</li></ul></li><li><span class="n">20</span> <span class="t">Offensive Security and Assurance</span></li><li><span class="n">21</span> <span class="t">People, Culture and Workforce</span></li><li><span class="n">22</span> <span class="t">Emerging Technologies</span></li><li><span class="n">23</span> <span class="t">Cyber Resilience and National Strategy</span></li></ol>
-    </div>
-    </div>
-  </section>
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <div><h2>Disclaimer</h2><p>Athar is independent work by Ali AlEnezi and does not represent any training or certification body. It works inside your browser and sends nothing, unless you ask a language model whose address you type yourself. Its scores say what deserves a look and are not a verdict. Capture and analyze only traffic that is yours or that you have written permission to analyze.</p></div>
-    <ul>
-      <li><a href="../">Home</a></li>
-      <li><a href="https://github.com/SiteQ8/Athar">Code on GitHub</a></li>
-      <li><a href="https://github.3li.info">All the tools</a></li>
-    </ul>
-  </div>
-</footer>
+<body class="f-watch">
+<a class="skip" href="#hour">Skip to the three addresses</a>
+<header class="bar"><div class="wrap"><a class="who" href="https://github.3li.info/">Tools by Ali AlEnezi</a><nav><a class="code" href="https://github.com/SiteQ8/Athar">Code</a><a href="ar/" lang="ar" hreflang="ar">العربية</a></nav></div></header>
+<main class="wrap out"><div class="paper">
+  <div class="hero"><div class="cell"><h1>Athar</h1><div><p class="ask">For whoever has a network capture to explain. It writes the command for tshark, Zeek or nfdump, then measures the log and shows which connections a program is making.</p><a class="btn" href="../">Open Athar</a></div></div>
+    <div class="span2"><figure class="film"><video src="flow.mp4" poster="flow.jpg" data-phone="flow-phone" width="1600" height="1056" loop muted playsinline preload="metadata" aria-label="Ten seconds of Athar: the word beacon gives a command, then the log is measured and the address called every minute comes first"></video><button type="button" hidden></button><figcaption>The word beacon finds a command. You run it on your own machine and bring back the log, and the address that is called every minute comes first.</figcaption></figure></div></div>
+  <section id="hour"><div class="cell wide head"><h2>Three addresses in one hour</h2><p>In the sample that comes with the tool one computer calls three addresses. Each line at the top is a connection, at its minute. Each dot below it is the time since the connection before, from 0 to 15 minutes.</p></div><ul class="three"><li class="host cell"><div><p class="to"><bdi dir="ltr">203.0.113.9</bdi></p><h3>A program, every minute</h3><p class="soft">48 connections, and the gap hardly moves from one minute.</p></div><div><svg viewBox="0 0 340 244" class="d x9ac69d" role="img" aria-label="One hour of connections to 203.0.113.9: 48 of them, the usual gap 1.0 minutes"><path class="ax" d="M34.0 8V218"/><path class="ax" d="M107.0 8V218"/><path class="ax" d="M180.0 8V218"/><path class="ax" d="M253.0 8V218"/><path class="ax" d="M326.0 8V218"/><path class="ax" d="M34 218.0H326"/><path class="ax" d="M34 168.7H326"/><path class="ax" d="M34 119.3H326"/><path class="ax" d="M34 70.0H326"/><path class="tick bad" d="M38.8 14v26M43.7 14v26M48.4 14v26M53.2 14v26M58.0 14v26M62.6 14v26M67.2 14v26M72.2 14v26M77.2 14v26M81.9 14v26M86.9 14v26M91.7 14v26M96.4 14v26M101.2 14v26M106.2 14v26M111.0 14v26M115.6 14v26M120.3 14v26M125.1 14v26M130.1 14v26M134.7 14v26M139.7 14v26M144.5 14v26M149.1 14v26M154.0 14v26M158.9 14v26M163.5 14v26M168.6 14v26M173.7 14v26M178.6 14v26M183.4 14v26M188.2 14v26M193.1 14v26M198.0 14v26M202.9 14v26M207.8 14v26M212.4 14v26M217.3 14v26M221.9 14v26M226.8 14v26M231.8 14v26M236.6 14v26M241.7 14v26M246.8 14v26M251.7 14v26M256.8 14v26M262.0 14v26M266.6 14v26"/><path class="band" d="M34 207.9H326V208.4H34Z"/><path class="half" d="M34 203.2H326M34 213.1H326"/><path class="mid" d="M34 208.1H326"/><circle class="dot" cx="43.7" cy="208.1" r="2.3"/><circle class="dot" cx="48.4" cy="208.5" r="2.3"/><circle class="dot" cx="53.2" cy="208.3" r="2.3"/><circle class="dot" cx="58.0" cy="208.2" r="2.3"/><circle class="dot" cx="62.6" cy="208.7" r="2.3"/><circle class="dot" cx="67.2" cy="208.6" r="2.3"/><circle class="dot" cx="72.2" cy="207.8" r="2.3"/><circle class="dot" cx="77.2" cy="207.9" r="2.3"/><circle class="dot" cx="81.9" cy="208.6" r="2.3"/><circle class="dot" cx="86.9" cy="207.7" r="2.3"/><circle class="dot" cx="91.7" cy="208.4" r="2.3"/><circle class="dot" cx="96.4" cy="208.4" r="2.3"/><circle class="dot" cx="101.2" cy="208.2" r="2.3"/><circle class="dot" cx="106.2" cy="208.0" r="2.3"/><circle class="dot" cx="111.0" cy="208.2" r="2.3"/><circle class="dot" cx="115.6" cy="208.6" r="2.3"/><circle class="dot" cx="120.3" cy="208.5" r="2.3"/><circle class="dot" cx="125.1" cy="208.3" r="2.3"/><circle class="dot" cx="130.1" cy="207.9" r="2.3"/><circle class="dot" cx="134.7" cy="208.5" r="2.3"/><circle class="dot" cx="139.7" cy="208.0" r="2.3"/><circle class="dot" cx="144.5" cy="208.3" r="2.3"/><circle class="dot" cx="149.1" cy="208.7" r="2.3"/><circle class="dot" cx="154.0" cy="208.0" r="2.3"/><circle class="dot" cx="158.9" cy="208.0" r="2.3"/><circle class="dot" cx="163.5" cy="208.7" r="2.3"/><circle class="dot" cx="168.6" cy="207.7" r="2.3"/><circle class="dot" cx="173.7" cy="207.7" r="2.3"/><circle class="dot" cx="178.6" cy="208.0" r="2.3"/><circle class="dot" cx="183.4" cy="208.2" r="2.3"/><circle class="dot" cx="188.2" cy="208.2" r="2.3"/><circle class="dot" cx="193.1" cy="208.1" r="2.3"/><circle class="dot" cx="198.0" cy="208.1" r="2.3"/><circle class="dot" cx="202.9" cy="208.1" r="2.3"/><circle class="dot" cx="207.8" cy="208.1" r="2.3"/><circle class="dot" cx="212.4" cy="208.7" r="2.3"/><circle class="dot" cx="217.3" cy="208.0" r="2.3"/><circle class="dot" cx="221.9" cy="208.6" r="2.3"/><circle class="dot" cx="226.8" cy="208.0" r="2.3"/><circle class="dot" cx="231.8" cy="208.0" r="2.3"/><circle class="dot" cx="236.6" cy="208.2" r="2.3"/><circle class="dot" cx="241.7" cy="207.6" r="2.3"/><circle class="dot" cx="246.8" cy="207.7" r="2.3"/><circle class="dot" cx="251.7" cy="208.1" r="2.3"/><circle class="dot" cx="256.8" cy="207.6" r="2.3"/><circle class="dot" cx="262.0" cy="207.6" r="2.3"/><circle class="dot" cx="266.6" cy="208.5" r="2.3"/><text class="t2" x="26" y="223.0" text-anchor="end">0</text><text class="t2" x="26" y="173.7" text-anchor="end">5</text><text class="t2" x="26" y="124.3" text-anchor="end">10</text><text class="t2" x="26" y="75.0" text-anchor="end">15</text><text class="t2" x="34.0" y="238" text-anchor="middle">0</text><text class="t2" x="107.0" y="238" text-anchor="middle">15</text><text class="t2" x="180.0" y="238" text-anchor="middle">30</text><text class="t2" x="253.0" y="238" text-anchor="middle">45</text><text class="t2" x="326.0" y="238" text-anchor="middle">60</text></svg></div><dl class="parts"><div><dt>Even gaps</dt><svg aria-hidden="true"><rect class="full" x="0.00%" width="100.00%" height="100%"/><rect class="has" x="0.00%" width="95.25%" height="100%"/></svg><dd>0.524</dd></div><div><dt>Even sizes</dt><svg aria-hidden="true"><rect class="full" x="0.00%" width="40.00%" height="100%"/><rect class="has" x="0.00%" width="39.45%" height="100%"/></svg><dd>0.217</dd></div><div><dt>Number</dt><svg aria-hidden="true"><rect class="full" x="0.00%" width="41.82%" height="100%"/><rect class="has" x="0.00%" width="41.82%" height="100%"/></svg><dd>0.230</dd></div><div class="all"><dt>Score</dt><dd>0.97</dd></div></dl></li><li class="host cell"><div><p class="to"><bdi dir="ltr">198.51.100.14</bdi></p><h3>A program, about every five minutes</h3><p class="soft">Sometimes early and sometimes late, but the gaps stay around one value.</p></div><div><svg viewBox="0 0 340 244" class="d x9ac69d" role="img" aria-label="One hour of connections to 198.51.100.14: 11 of them, the usual gap 5.1 minutes"><path class="ax" d="M34.0 8V218"/><path class="ax" d="M107.0 8V218"/><path class="ax" d="M180.0 8V218"/><path class="ax" d="M253.0 8V218"/><path class="ax" d="M326.0 8V218"/><path class="ax" d="M34 218.0H326"/><path class="ax" d="M34 168.7H326"/><path class="ax" d="M34 119.3H326"/><path class="ax" d="M34 70.0H326"/><path class="tick bad" d="M66.7 14v26M87.0 14v26M104.7 14v26M132.9 14v26M163.3 14v26M186.3 14v26M217.1 14v26M247.9 14v26M275.6 14v26M295.6 14v26M318.5 14v26"/><path class="band" d="M34 161.3H326V173.6H34Z"/><path class="half" d="M34 142.2H326M34 192.7H326"/><path class="mid" d="M34 167.4H326"/><circle class="dot" cx="87.0" cy="176.8" r="3.2"/><circle class="dot" cx="104.7" cy="182.2" r="3.2"/><circle class="dot" cx="132.9" cy="160.7" r="3.2"/><circle class="dot" cx="163.3" cy="156.4" r="3.2"/><circle class="dot" cx="186.3" cy="171.4" r="3.2"/><circle class="dot" cx="217.1" cy="155.5" r="3.2"/><circle class="dot" cx="247.9" cy="155.7" r="3.2"/><circle class="dot" cx="275.6" cy="161.7" r="3.2"/><circle class="dot" cx="295.6" cy="177.5" r="3.2"/><circle class="dot" cx="318.5" cy="171.7" r="3.2"/><text class="t2" x="26" y="223.0" text-anchor="end">0</text><text class="t2" x="26" y="173.7" text-anchor="end">5</text><text class="t2" x="26" y="124.3" text-anchor="end">10</text><text class="t2" x="26" y="75.0" text-anchor="end">15</text><text class="t2" x="34.0" y="238" text-anchor="middle">0</text><text class="t2" x="107.0" y="238" text-anchor="middle">15</text><text class="t2" x="180.0" y="238" text-anchor="middle">30</text><text class="t2" x="253.0" y="238" text-anchor="middle">45</text><text class="t2" x="326.0" y="238" text-anchor="middle">60</text></svg></div><dl class="parts"><div><dt>Even gaps</dt><svg aria-hidden="true"><rect class="full" x="0.00%" width="100.00%" height="100%"/><rect class="has" x="0.00%" width="75.60%" height="100%"/></svg><dd>0.416</dd></div><div><dt>Even sizes</dt><svg aria-hidden="true"><rect class="full" x="0.00%" width="40.00%" height="100%"/><rect class="has" x="0.00%" width="31.74%" height="100%"/></svg><dd>0.175</dd></div><div><dt>Number</dt><svg aria-hidden="true"><rect class="full" x="0.00%" width="41.82%" height="100%"/><rect class="has" x="0.00%" width="33.96%" height="100%"/></svg><dd>0.187</dd></div><div class="all"><dt>Score</dt><dd>0.78</dd></div></dl></li><li class="host cell"><div><p class="to"><bdi dir="ltr">192.0.2.80</bdi></p><h3>A person browsing</h3><p class="soft">No usual gap, and no usual size.</p></div><div><svg viewBox="0 0 340 244" class="d x9ac69d" role="img" aria-label="One hour of connections to 192.0.2.80: 8 of them, the usual gap 7.7 minutes"><path class="ax" d="M34.0 8V218"/><path class="ax" d="M107.0 8V218"/><path class="ax" d="M180.0 8V218"/><path class="ax" d="M253.0 8V218"/><path class="ax" d="M326.0 8V218"/><path class="ax" d="M34 218.0H326"/><path class="ax" d="M34 168.7H326"/><path class="ax" d="M34 119.3H326"/><path class="ax" d="M34 70.0H326"/><path class="tick" d="M73.5 14v26M140.2 14v26M193.4 14v26M266.2 14v26M275.5 14v26M313.8 14v26M316.1 14v26M317.5 14v26"/><path class="band" d="M34 99.6H326V183.9H34Z"/><path class="half" d="M34 103.6H326M34 179.9H326"/><path class="mid" d="M34 141.7H326"/><circle class="dot" cx="140.2" cy="82.8" r="3.2"/><circle class="dot" cx="193.4" cy="110.1" r="3.2"/><circle class="dot" cx="266.2" cy="70.5" r="3.2"/><circle class="dot" cx="275.5" cy="199.1" r="3.2"/><circle class="dot" cx="313.8" cy="140.3" r="3.2"/><circle class="dot" cx="316.1" cy="213.3" r="3.2"/><circle class="dot" cx="317.5" cy="215.2" r="3.2"/><text class="t2" x="26" y="223.0" text-anchor="end">0</text><text class="t2" x="26" y="173.7" text-anchor="end">5</text><text class="t2" x="26" y="124.3" text-anchor="end">10</text><text class="t2" x="26" y="75.0" text-anchor="end">15</text><text class="t2" x="34.0" y="238" text-anchor="middle">0</text><text class="t2" x="107.0" y="238" text-anchor="middle">15</text><text class="t2" x="180.0" y="238" text-anchor="middle">30</text><text class="t2" x="253.0" y="238" text-anchor="middle">45</text><text class="t2" x="326.0" y="238" text-anchor="middle">60</text></svg></div><dl class="parts"><div><dt>Even gaps</dt><svg aria-hidden="true"><rect class="full" x="0.00%" width="100.00%" height="100%"/><rect class="has" x="0.00%" width="0.00%" height="100%"/></svg><dd>0.000</dd></div><div><dt>Even sizes</dt><svg aria-hidden="true"><rect class="full" x="0.00%" width="40.00%" height="100%"/><rect class="has" x="0.00%" width="0.00%" height="100%"/></svg><dd>0.000</dd></div><div><dt>Number</dt><svg aria-hidden="true"><rect class="full" x="0.00%" width="41.82%" height="100%"/><rect class="has" x="0.00%" width="41.82%" height="100%"/></svg><dd>0.230</dd></div><div class="all"><dt>Score</dt><dd>0.23</dd></div></dl></li></ul></section>
+  <section class="c3"><div class="cell"><h2>How the score is made</h2></div><div class="cell"><p>The orange line is the usual gap. The band around it is how far the gaps normally stray. When the band reaches the dashed lines, half the usual gap away, the gaps give nothing. They are worth 0.55 of the score, the sizes 0.22 and the number of connections 0.23, which is full at 40. The score counts the whole log, not only this hour.</p></div><div class="cell"><p>Varying the times on purpose does not hide a program easily. One that shifts every gap by up to 40 percent still scores 0.78 on average, and from 0.75 the tool calls a connection strong.</p></div></section>
+  <section class="c3 asks"><div class="cell"><h2>One word finds the command</h2><p class="x25e605">Athar does not open the capture itself. It writes the command, you run it on your own machine, and you paste back the log. It knows twelve jobs, and each word finds one.</p><div class="words" hidden><button type="button" aria-pressed="false">dns</button><button type="button" aria-pressed="false">extract</button><button type="button" aria-pressed="true">beacon</button><button type="button" aria-pressed="false">netflow</button><button type="button" aria-pressed="false">http</button><button type="button" aria-pressed="false">tls</button><button type="button" aria-pressed="false">smb</button><button type="button" aria-pressed="false">capture</button><button type="button" aria-pressed="false">arkime</button><button type="button" aria-pressed="false">split</button><button type="button" aria-pressed="false">proxy</button><button type="button" aria-pressed="false">timeline</button></div></div>
+    <div class="span2 show"><button type="button" class="copy" data-on="Copied" data-off="Copy" hidden>Copy</button><div class="one" hidden><h3>DNS queries with their times</h3><pre tabindex="0"><i># tshark: every name asked for, with the time and the client</i>
+tshark -r capture.pcap -Y &quot;dns.flags.response == 0&quot; \
+  -T fields -e frame.time_epoch -e ip.src -e dns.qry.name -E separator=,
+
+<i># Zeek: the same answer, already parsed</i>
+zeek -C -r capture.pcap
+cat dns.log | zeek-cut -d ts id.orig_h query | head -50
+
+<i># The names that were asked for least</i>
+cat dns.log | zeek-cut query | sort | uniq -c | sort -n | head -50</pre></div><div class="one" hidden><h3>Files carried inside a capture</h3><pre tabindex="0"><i># Zeek: writes out every file it can put back together</i>
+zeek -C -r capture.pcap /opt/zeek/share/zeek/policy/frameworks/files/extract-all-files.zeek
+ls -la extract_files/ &amp;&amp; file extract_files/*
+
+<i># tshark: files sent over HTTP only</i>
+tshark -r capture.pcap --export-objects http,./out/
+
+<i># NetworkMiner does it in a window; foremost carves the raw bytes</i>
+foremost -i capture.pcap -o carved/</pre></div><div class="one"><h3>Connections at even intervals</h3><pre tabindex="0"><i># Count connections for each pair, the busiest first</i>
+cat conn.log | zeek-cut id.orig_h id.resp_h id.resp_p | sort | uniq -c | sort -rn | head -20
+
+<i># Print the gaps between the connections of one pair</i>
+cat conn.log | zeek-cut ts id.orig_h id.resp_h \
+  | awk &#x27;$2==&quot;10.0.0.55&quot; &amp;&amp; $3==&quot;203.0.113.9&quot; {print $1}&#x27; | sort -n \
+  | awk &#x27;NR&gt;1{print $1-prev} {prev=$1}&#x27;
+
+<i># Then paste conn.log into the beacon hunter here to measure them.</i>
+<i># RITA 5 does it for large sets:</i>
+<i>#   rita import -l &lt;folder of Zeek logs&gt; -d &lt;dataset&gt;, then rita view &lt;dataset&gt;</i></pre></div><div class="one" hidden><h3>NetFlow records with nfdump</h3><pre tabindex="0"><i># The addresses that moved the most bytes</i>
+nfdump -R /flows/ -s ip/bytes -n 20
+
+<i># Everything to one host on port 443, in order of time</i>
+nfdump -R /flows/ -O tstart -o long &#x27;dst ip 203.0.113.9 and dst port 443&#x27;
+
+<i># Open for more than an hour and almost silent, as a tunnel is; the duration is in milliseconds</i>
+nfdump -R /flows/ -o extended &#x27;duration &gt; 3600000 and bytes &lt; 100000&#x27;
+
+<i># Join many nfcapd files into one, compressed</i>
+nfdump -R /flows/ -w consolidated.nfcapd -z=lzo</pre></div><div class="one" hidden><h3>HTTP: addresses, methods, user agents</h3><pre tabindex="0"><i># The rarest user agents first</i>
+cat http.log | zeek-cut user_agent | sort | uniq -c | sort -n | head -30
+
+<i># POST requests and where they went</i>
+cat http.log | zeek-cut ts id.orig_h host uri method status_code \
+  | awk &#x27;$5==&quot;POST&quot;&#x27; | head -40
+
+<i># The same from the capture itself</i>
+tshark -r capture.pcap -Y &quot;http.request&quot; \
+  -T fields -e http.host -e http.request.uri -e http.user_agent | sort | uniq -c | sort -n</pre></div><div class="one" hidden><h3>TLS: JA3, names, certificates</h3><pre tabindex="0"><i># Server names and JA3 fingerprints from ssl.log, the rarest first.</i>
+<i># Zeek writes the ja3 fields once the package ja3 is installed: zkg install salesforce/ja3</i>
+cat ssl.log | zeek-cut ts id.resp_h server_name ja3 ja3s version \
+  | awk &#x27;{print $3, $4}&#x27; | sort | uniq -c | sort -n | head -30
+
+<i># Certificates signed by themselves</i>
+cat x509.log | zeek-cut certificate.subject certificate.issuer \
+  | awk -F&#x27;\t&#x27; &#x27;$1==$2&#x27; | sort | uniq -c | sort -rn
+
+<i># tshark: the server name straight from the client hello</i>
+tshark -r capture.pcap -Y &quot;tls.handshake.type == 1&quot; \
+  -T fields -e ip.dst -e tls.handshake.extensions_server_name</pre></div><div class="one" hidden><h3>Movement between machines over SMB</h3><pre tabindex="0"><i># Which files were opened, renamed or deleted, where, and by whom.</i>
+<i># Zeek leaves writes out unless you add them to SMB::logged_file_actions</i>
+cat smb_files.log | zeek-cut ts id.orig_h id.resp_h action path name
+
+<i># The services that remote execution tools call over a named pipe</i>
+cat dce_rpc.log | zeek-cut id.orig_h id.resp_h endpoint operation \
+  | grep -Ei &#x27;svcctl|atsvc|winreg&#x27; | sort | uniq -c
+
+<i># Kerberos tickets that were given: where did this account go</i>
+cat kerberos.log | zeek-cut ts client service success | awk -F&#x27;\t&#x27; &#x27;$4==&quot;T&quot;&#x27;
+
+<i># tshark: shares that were opened</i>
+tshark -r capture.pcap -Y &quot;smb2.cmd == 3&quot; -T fields -e ip.src -e smb2.tree</pre></div><div class="one" hidden><h3>Capture that can serve as evidence</h3><pre tabindex="0"><i># Whole packets, no name lookups, a new file every hour for 24 hours</i>
+sudo tcpdump -i eth0 -s 0 -nn -w /evidence/cap-%Y%m%d-%H%M.pcap -G 3600 -W 24 -Z root
+
+<i># Hash the files before anything else touches them</i>
+sha256sum /evidence/*.pcap &gt; /evidence/MANIFEST.sha256
+
+<i># Check them later</i>
+sha256sum -c /evidence/MANIFEST.sha256
+
+<i># -s 0 keeps the whole packet. What a shorter setting cuts cannot be recovered.</i></pre></div><div class="one" hidden><h3>Sessions in Arkime</h3><pre tabindex="0"><i># Load a capture into Arkime</i>
+/opt/arkime/bin/capture -r capture.pcap --tag case-2026-014
+
+<i># Expressions for its search bar</i>
+ip.dst == 203.0.113.9 &amp;&amp; port.dst == 443
+http.user-agent == &quot;*curl*&quot; &amp;&amp; http.method == POST
+host.http == &quot;*.duckdns.org&quot;
+protocols == tls &amp;&amp; country == RU
+databytes.src &gt;= 100000000             # a large upload
+bytes &gt; 10000000 &amp;&amp; protocols == dns   # a lot of data over DNS</pre></div><div class="one" hidden><h3>A capture too large to load</h3><pre tabindex="0"><i># Split it by number of packets, then go through the parts</i>
+editcap -c 100000 huge.pcap chunk.pcap
+for f in chunk_*.pcap; do tshark -r &quot;$f&quot; -Y &quot;dns&quot; -T fields -e dns.qry.name; done | sort -u
+
+<i># Cut out a window of time</i>
+editcap -A &quot;2026-01-01 00:00:00&quot; -B &quot;2026-01-01 06:00:00&quot; huge.pcap window.pcap
+
+<i># Join the parts again</i>
+mergecap -w merged.pcap chunk_*.pcap</pre></div><div class="one" hidden><h3>Web proxy logs</h3><pre tabindex="0"><i># Squid&#x27;s own format: destinations and the bytes they returned</i>
+awk &#x27;{print $7, $5}&#x27; access.log | sort | uniq -c | sort -rn | head -25
+
+<i># How requests ended: 403 is one the proxy refused, 407 one that has to sign in first</i>
+awk &#x27;{print $4}&#x27; access.log | sort | uniq -c | sort -rn
+
+<i># POST requests with large answers. This format does not record the size of an upload.</i>
+awk &#x27;$6==&quot;POST&quot; &amp;&amp; $5&gt;1000000 {print $3, $7, $5}&#x27; access.log</pre></div><div class="one" hidden><h3>Evidence loaded into SOF-ELK</h3><pre tabindex="0"><i># Zeek logs have to be JSON. Copy them to the folder SOF-ELK watches</i>
+zeek -C -r capture.pcap LogAscii::use_json=T &amp;&amp; cp *.log /logstash/zeek/
+
+<i># NetFlow is turned into text first, by a script of SOF-ELK</i>
+nfdump2sof-elk.sh -r /flows/ -w /logstash/nfarch/case.txt
+
+<i># Logs of a web server, in the formats of Apache</i>
+cp access.log /logstash/httpd/
+
+<i># Searches for Kibana once it is indexed</i>
+destination.ip:203.0.113.9 AND destination.port:443
+NOT destination.port:(80 OR 443) AND source.bytes &gt; 1000000</pre></div></div></section>
+  <section class="c3 how"><h2 class="hear">What the score does not say</h2><div class="cell"><h3>Regular is not always malicious</h3><p class="xd0425b">Updates and health checks are as regular as malware. A high score says where to look first. Who owns the address says the rest.</p></div><div class="cell"><h3>A few connections say little</h3><p class="xd0425b">Fewer than six have no pattern to measure, so a pair like that is marked.</p></div><div class="cell"><h3>A large log does not fit</h3><p class="xd0425b">The whole log is read into the browser’s memory. Cut it down to the hosts you care about, or give it to RITA.</p></div></section>
+  <section class="c3 take"><div class="cell"><h2>Open it here, or take it with you</h2></div><div class="cell"><p>It is one page with no server behind it. Copy it to the analysis machine and it works there without the internet. Only the last tab can send something: what you paste into it goes to the language model whose address you typed.</p></div><div class="cell"><a class="btn" href="../">Open Athar</a><div class="cmd"><pre tabindex="0">git clone https://github.com/<wbr>SiteQ8/<wbr>Athar.git</pre></div></div></section>
+  <section class="c3"><div class="cell"><h2>In the book</h2></div><div class="cell span2"><p>The incident response chapter of my textbook, <a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a>, explains the chain of custody: who touched the evidence, when and why. Athar has the command that comes before it, whole packets and a hash of every file before anyone opens one.</p></div></section>
+</div></main>
+<footer class="foot"><div class="wrap"><div><p>Athar is the work of <a href="https://3li.info">Ali AlEnezi</a>, a senior security architect in Kuwait.</p><p>Capture and analyze only traffic that is yours, or that you have written permission to analyze. The addresses here are kept for examples.</p></div><ul><li><a href="https://github.com/SiteQ8/Athar">Code on GitHub</a></li><li><a href="https://github.3li.info/">My other tools</a></li></ul></div></footer>
 </body>
 </html>

@@ -1,23 +1,20 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
-    <img src="about/logo.svg" height="84" alt="Athar">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="about/mark.svg" width="36" height="36" alt="" align="center"> Athar
 
-# Athar
+<!-- film -->
+![Ten seconds of Athar: the word beacon gives a command, then the log is measured and the address called every minute comes first](about/flow.gif)
+
+Writes your tshark or Zeek command, and finds the connection that repeats at even intervals.
+
+**[Open it](https://siteq8.github.io/Athar/)** | [How it works](https://siteq8.github.io/Athar/about/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
 Athar is a workbench for network forensics. It writes the command for tcpdump, tshark, Zeek, nfdump or Arkime, builds capture filters, measures which connections repeat like a machine, and scores domain names that look random. The name is the Arabic word for a trace (أثر).
 
 It is one page that runs in the browser. There is no server behind it and it works on a machine with no internet, which is where evidence is often read.
 
-<a href="https://siteq8.github.io/Athar/"><img src="about/shot-en.webp" width="820" alt="The opening screen: one hour of connections to three hosts with the beacon score of each, above the list of tasks and the command for the first one"></a>
-
 ## Run it
 
-Open [siteq8.github.io/Athar](https://siteq8.github.io/Athar/), or take a copy to the analysis machine and open the file:
+It needs nothing installed, so it can go to the analysis machine as it is:
 
 ```bash
 git clone https://github.com/SiteQ8/Athar.git
@@ -45,7 +42,7 @@ The first five send nothing anywhere. The last one sends what you paste to the a
 - *Size* comes from how much the bytes of each connection vary.
 - *Count* grows with the logarithm of the number of connections and is full at 40. A pair with fewer than 6 is marked, because a few points cannot show a rhythm.
 
-In the sample on the page, a program that connects every minute scores 0.97, one with a loose clock 0.78, and a person browsing 0.23.
+In the sample on the page, a program that connects every minute scores 0.97, one that connects about every five minutes 0.78, and a person browsing 0.23.
 
 **Domain names.** The part before the ending is scored, so `example.com.kw` is read as `example`. The largest share, about a third, is how many neighboring letters are common in English. Entropy, consonants in a row, length, digits and an ending that is often abused make up the rest.
 
@@ -58,41 +55,31 @@ In the sample on the page, a program that connects every minute scores 0.97, one
 - Capture and analyze only traffic you are authorized to handle.
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-Athar is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+The incident response chapter of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), explains the chain of custody. Athar has the command that comes before it: whole packets, and a hash of every file before anyone opens one.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The options of tshark and Zeek change between releases, so a command the book asks its reader to run is taken from Athar, after it has been tried. It adds:
-
-- The difference between a filter that drops a packet while capturing and one that only hides it on the screen (chapter 8, Network and Cloud Security, Residency and Sovereignty)
-- How the regularity of a connection is worked out, from the gaps between visits and how alike their sizes are, with a sample to work through (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- A capture that can stand as evidence: whole packets, and a hash taken before anyone touches the file (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-
-The [About page](https://siteq8.github.io/Athar/about/) shows where each of these lands in the book.
+Athar is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+يكتب لك أمر tshark أو Zeek، ويبين أي الاتصالات يتكرر بانتظام كما يفعل البرنامج.
 
-أثر أداة لمن يحقق في حركة الشبكة، تكتب له أمر tshark أو Zeek أو nfdump، وتبني مرشح الالتقاط، وتبين أي الاتصالات يتكرر بانتظام كأن آلة تجريه، وكل ذلك في المتصفح بلا إنترنت.
+**[افتحها](https://siteq8.github.io/Athar/)** | [شرحها](https://siteq8.github.io/Athar/about/ar/)
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+يشرح كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) سلسلة الحيازة في فصل الاستجابة للحوادث، وتجد في الأداة الأمر الذي يسبقها، وهو حزم كاملة وبصمة لكل ملف قبل أن يفتحه أحد.
 
-تتغير خيارات tshark وZeek بين إصدار وآخر، فالأمر الذي يطلب الكتاب من قارئه أن يشغله يؤخذ من الأداة بعد تجربته.
-
-- الفرق بين مرشح يحذف الحزمة عند الالتقاط ومرشح يخفيها عند العرض (الفصل 7، أمن الشبكات)
-- كيف يحسب انتظام الاتصال من الفواصل الزمنية وتشابه الأحجام، مع عينة يعيد القارئ حسابها (الفصل 14، مراقبة الأمن والعمليات الأمنية)
-- التقاط الحركة دليلا يصلح للتحقيق: حزم كاملة وبصمة تحسب قبل أن يلمس الملف أحد (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
-
-في [صفحة عن الأداة](https://siteq8.github.io/Athar/about/ar/) موضع كل إضافة من فصول الكتاب.
+أثر من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
