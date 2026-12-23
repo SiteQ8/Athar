@@ -655,7 +655,7 @@ $('dgRun').onclick = scoreAll;
 $('dgCsv').onclick = () => save('athar-dga.csv', 'verdict,domain,length,entropy,bigram_plausibility,max_consonant_run,digit_ratio,tld,dga_score\n' + DG.map(d => [looks(d.score).toLowerCase(), d.domain, d.len, d.ent.toFixed(3), d.big.toFixed(3), d.run, d.digits.toFixed(3), d.tld, d.score.toFixed(3)].join(',')).join('\n'), 'text/csv');
 $('dgClear').onclick = () => { $('dgIn').value = ''; $('dgResults').hidden = true; };
 $('dgSample').onclick = () => {
-  $('dgIn').value = ['google.com', 'mail.protection.outlook.com', 'cdn.cloudflare.net', 'demobank-secure-verify.tk', 'xkqzvhtmbrwlpd.biz', '7f3a9b2c1e8d4a6f.xyz', 'update-service-portal.duckdns.org', 'github.com', 'vfhqwpzxkbmnrd.top', 'amazonaws.com', 'paypa1-account-confirm.ml', 'dns.google'].join('\n');
+  $('dgIn').value = ['library.example', 'mail.harbour-school.example', 'cdn.palm-garden.example', 'demobank-secure-verify.tk', 'xkqzvhtmbrwlpd.biz', '7f3a9b2c1e8d4a6f.xyz', 'update-service-portal.duckdns.org', 'weather.example', 'vfhqwpzxkbmnrd.top', 'travel-office.example', 'dem0bank-account-confirm.ml', 'time.example'].join('\n');
   scoreAll();
 };
 
